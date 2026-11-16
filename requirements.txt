@@ -1,0 +1,6 @@
+numpy>=1.24
+scipy>=1.10
+h5py>=3.8
+# only for scripts/extract_features.py and the label-free baselines:
+# torch>=2.1
+# safetensors
