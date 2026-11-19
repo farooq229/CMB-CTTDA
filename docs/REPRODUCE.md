@@ -37,3 +37,5 @@ the results moved by at most 0.2 percentage points.
 `cmb/paper/tta_bench.py` and `tta_bench2.py` wrap the FMCTTA implementations of TENT, EATA, SAR, NOTE, RoTTA,
 CoTTA, ViDA and GOLD (commit `dd476d1`) and the budget-matched active fine-tuning baseline. They expect raw
 windows, the FMCTTA repository and a GPU, and their command-line entry points require a SLURM job.
+
+`cmb/paper/cttda12.py` holds the RanPAC-style global-classifier baseline (`GlobalRidge`, arm `ranpac`) that is run on the same held-out protocol with the Ref-LDA labels; its stage-B run on seeds 40-42 produced the baseline numbers in `docs/RESULTS.md`. Its command-line entry point requires a SLURM job, like the other experiment files.

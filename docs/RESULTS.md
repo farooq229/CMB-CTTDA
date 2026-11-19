@@ -10,6 +10,7 @@ Final balanced accuracy A_last in %, mean of 18 runs, k = 5 / 10 / 20.
 | MCC5-order | 96.81 / 97.13 / 97.58 | 94.67 / 94.57 / 95.03 | 94.15 / 94.80 / 94.78 |
 
 - CMB-AL-Op-PC closes 94–96% of the gap between source-only and the fully labelled reference with 32–55% of its labels.
+- Single global classifier (RanPAC-style ridge head on random ReLU features, no routing, same labels as Ref-LDA): PU 98.5 / 99.1 / 99.4, MCC5 95.0 / 95.8 / 96.1, MCC5-order 96.2 / 96.9 / 97.2; 0.3–0.7 pp below Ref-LDA. CMB-AL-Op-PC stays within 1.2–2.3 pp of it with 32–55% of its labels (PU, k = 5: 97.2% with 154 labels vs 98.5% with 280). Code: `cmb/paper/cttda12.py`, arm `ranpac`.
 - Forgetting is below 0.6 pp in every dataset and mode.
 - Nine label-free CTTA methods trail by 29–56 pp; active fine-tuning with the same labels trails by 6–26 pp.
 - New fault (autonomous mode): 89.6–99.3% recall from about five expert queries.

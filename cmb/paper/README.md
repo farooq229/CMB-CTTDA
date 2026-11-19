@@ -15,6 +15,7 @@ with each round building on the previous one:
 | `cttda7.py` | Fault-candidate pool, back-off rule |
 | `cttda8.py` | Pooled covariance (PC) and the component switches (AC, BR, SSEM); protocol loop |
 | `cttda11.py` | Held-out test driver (seeds 40-42, query windows 85-99) and the label-refinement ablation |
+| `cttda12.py` | Post-hoc refinement study (preregistered after the held-out results) and the RanPAC-style global-classifier baseline reported in the paper (`GlobalRidge`, arm `ranpac`) |
 | `curve.py` | Label-efficiency curve |
 | `tta_bench.py`, `tta_bench2.py` | Label-free CTTA baselines through FMCTTA, tuned learning rates, budget-matched active fine-tuning |
 | `var_features.py` | Feature extraction for the encoder-size round |
