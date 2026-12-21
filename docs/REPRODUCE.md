@@ -13,7 +13,7 @@ Keep rows in time order within each class and condition, with 100 windows per pa
 
 Use a MAT file with data shaped (windows, samples) or (windows, channels, samples) and matching label and domain vectors. The extractor expects keys `data`, `label`, `domain`. For HDF5 MAT files check axis order before extraction. The script consumes already windowed signals. Raw signal segmentation and shaft-angle resampling must be performed separately.
 
-Install the external FMCTTA environment with PyTorch and safetensors. Supply a compatible FreqFault checkpoint directory containing config.json and model.safetensors. Replace the example paths below with local paths. Record the checkpoint digest from the generated sidecar for each cache.
+Install the external [FMCTTA](https://github.com/Bojian-Chen/FMCTTA) environment with PyTorch and safetensors. Supply a compatible FreqFault checkpoint directory containing config.json and model.safetensors. Replace the example paths below with local paths. Record the checkpoint digest from the generated sidecar for each cache.
 
 ```bash
 python scripts/extract_features.py --mat data/PU_windows.mat --checkpoint ckpt/FreqFault-base --fmctta /path/to/FMCTTA --out feats/pu.npz
@@ -29,14 +29,13 @@ Each run visits four conditions in random order before the first two recur. With
 
 Run from the repository root after installing the dependencies in the [quick start](../README.md). Each example needs the corresponding cache.
 
-
 ```bash
 python scripts/run_protocol.py --features feats/pu.npz        --dataset pu        --shots 5  --out results/heldout-pu-k5.json
 python scripts/run_protocol.py --features feats/mcc5.npz      --dataset mcc5      --shots 10 --out results/heldout-mcc5-k10.json
 python scripts/run_protocol.py --features feats/mcc5order.npz --dataset mcc5order --shots 20 --out results/heldout-mcc5order-k20.json
 ```
 
-Use k = 5, 10 and 20 for each cache. For a cluster run, create logs and results directories first, then adapt the resource directives and run `sbatch slurm/heldout_test.sbatch`. The nine tasks each evaluate three seeds. The legacy arm names `paper` and `final` select different sets of MZ experiments and can consume random numbers differently. Neither runs the final CC study. Full numerical replication requires the original caches, detector code and per-run records.
+Use k = 5, 10 and 20 for each cache. For a cluster run, create logs and results directories first, then adapt the resource directives and run `sbatch slurm/heldout_test.sbatch`. The nine tasks each evaluate three seeds. The legacy arm names `paper` and `final` select different sets of MZ experiments and can consume random numbers differently. Neither runs the final CC study. The aggregate tables document the values reported in the manuscript. The public runner alone cannot verify the CC results.
 
 ## External baselines
 
