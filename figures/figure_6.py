@@ -119,7 +119,7 @@ def pool(ax, ox):
         cluster_ring(ax, (ox + c[0], c[1]))
         ax.scatter(ox + p[:, 0], p[:, 1], s=5.0, c=NEW, lw=0, zorder=4)
     T(ax, ox + 27.0, 10.0, 'dashed: k-means clusters', c=NEW)
-    T(ax, ox + 27.0, 6.4, '2 per class ($2C$ in total)', c=INK)
+    T(ax, ox + 27.0, 6.4, 'Up to $2C$ clusters in total', c=INK)
 
 
 def query(ax, ox):
