@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "Please cite the associated manuscript when using these research materials."
 title: "Fault diagnosis under changing operating conditions with a frozen foundation model"
 type: software
-repository-code: "https://github.com/farooq229/cmb-cttda"
+repository-code: "https://github.com/farooq229/CMB-CTTDA"
 authors:
   - family-names: Siddique
     given-names: Muhammad Farooq
