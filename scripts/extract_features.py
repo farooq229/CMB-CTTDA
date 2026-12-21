@@ -4,7 +4,7 @@
 
 Input MAT file (v5 or v7.3): `data` (N x L or N x channels x L, float), `label` (N, 0..C-1), `domain` (N, condition id).
 Windows of one (class, condition) pair must be stored in time order. The encoder is loaded through the FMCTTA
-code base (https://github.com/Bojian-Chen/FMCTTA), exactly as in the paper; features are saved un-normalised.
+code base (https://github.com/Bojian-Chen/FMCTTA) and features are saved before normalization.
 """
 import os, sys, json, hashlib, argparse
 import numpy as np
