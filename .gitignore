@@ -7,3 +7,28 @@ logs/
 *.npz
 *.mat
 *.safetensors
+
+# Local data, checkpoints and generated outputs
+/data/
+/ckpt/
+/checkpoints/
+/rendered/
+*.npy
+*.h5
+*.hdf5
+*.pt
+*.pth
+*.ckpt
+*.npz.json
+slurm-*.out
+
+# Local environments and credentials
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.ipynb_checkpoints/
+.DS_Store
