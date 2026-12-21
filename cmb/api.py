@@ -1,8 +1,4 @@
-"""Thin, documented interface to the experiment code in ``cmb/paper`` (which is kept unchanged).
-
-Nothing in this file re-implements the method: every call is forwarded to the classes and functions that
-produced the results of the paper, so that the public interface and the reported numbers cannot drift apart.
-"""
+"""Condition bank interface for the archived MZ protocol."""
 import os, sys, json
 import numpy as np
 
@@ -20,8 +16,8 @@ class paper:
 
 #: operating modes of the paper -> internal runner names
 MODES = {'few-shot': 'final_full',     # CMB-FS-PC      : k labelled windows per class for every new condition
-         'operator': 'final',          # CMB-AL-Op-PC   : operator flags the change, 2 expert labels per class
-         'autonomous': 'final_auto'}   # CMB-AL-Drift-PC: drift detector flags the change, 2 expert labels per class
+         'operator': 'final',          # CMB-AL-Op-PC   : operator flags the change, up to 2C queries total
+         'autonomous': 'final_auto'}   # CMB-AL-Drift-PC: drift detector flags the change, up to 2C queries total
 
 
 class CMB:
@@ -96,15 +92,15 @@ _FINAL = ('pc_fs', 'op_base', 'dr_base')
 
 
 def run_protocol(features, dataset, shots=10, seed=40, split='test', orders=None, new_fault=True, arms='paper'):
-    """Run the evaluation protocol of the paper on a feature cache and return one result row per run and method.
+    """Run the archived MZ protocol on a feature cache and return one result row per run and method.
 
     features : ``.npz`` with ``features`` (N x D), ``labels`` (0..C-1) and ``domains`` (condition ids); every
                (class, condition) pair needs at least 100 windows in time order
     dataset  : 'pu', 'cwru', 'mcc5' or 'mcc5order' (for the MCC5 caches every third condition id is skipped)
     split    : 'test' (query windows 85-99; the paper uses seeds 40-42) or 'dev' (70-84; seeds 30-32)
-    arms     : 'paper' reproduces the held-out test exactly (it also runs the rejected label-refinement variants,
-               because all active methods share one random stream); 'final' runs only the three CMB modes and
-               the reference methods, which is faster and statistically equivalent but not bit-identical
+    arms     : 'paper' runs the archived MZ comparison including refinement variants.
+               'final' uses a smaller set of arms and can change random draws.
+               Neither option evaluates conformal CUSUM.
     """
     if arms not in ('paper', 'final'): raise ValueError("arms must be 'paper' or 'final'")
     main, nf = _S.test_arms('stl_l0')
