@@ -1,7 +1,16 @@
 cff-version: 1.2.0
-message: "If you use this code, please cite the paper below."
-title: "CMB: A Condition-Module Bank for Label-Efficient Continual Test-Time Adaptation of Frozen Fault-Diagnosis Foundation Models"
+message: "Please cite the associated manuscript when using these research materials."
+title: "Fault diagnosis under changing operating conditions with a frozen foundation model"
+type: software
+repository-code: "https://github.com/farooq229/cmb-cttda"
 authors:
-  - family-names: "TO-BE-COMPLETED"
-    given-names: "Author"
-year: 2026
+  - family-names: Siddique
+    given-names: Muhammad Farooq
+  - family-names: Umar
+    given-names: Muhammad
+  - family-names: Chen
+    given-names: Bojian
+  - family-names: Zhang
+    given-names: Xinmin
+  - family-names: Eldele
+    given-names: Emadeldeen
