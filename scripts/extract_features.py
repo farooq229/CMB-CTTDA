@@ -1,6 +1,6 @@
-"""Cache frozen UniFreq / FreqFault features for a windowed dataset.
+"""Cache frozen FreqFault features for a windowed dataset.
 
-  python scripts/extract_features.py --mat data/PU_windows.mat --checkpoint ckpt/UniFreq-base --fmctta /path/to/FMCTTA --out feats/pu.npz
+  python scripts/extract_features.py --mat data/PU_windows.mat --checkpoint ckpt/FreqFault-base --fmctta /path/to/FMCTTA --out feats/pu.npz
 
 Input MAT file (v5 or v7.3): `data` (N x L or N x channels x L, float), `label` (N, 0..C-1), `domain` (N, condition id).
 Windows of one (class, condition) pair must be stored in time order. The encoder is loaded through the FMCTTA
