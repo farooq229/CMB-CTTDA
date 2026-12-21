@@ -20,7 +20,11 @@ fig, axes = plt.subplots(1, 3, figsize=(9, 3), sharey=True, layout="constrained"
 for i, (ax, row, ref) in enumerate(zip(axes, rows, [99.54, 96.32, 97.15])):
     vals = [v[i] for v in methods.values()]
     bars = ax.barh(list(methods), vals, color=["#186499", "#218271", "#b06a19"] + ["#738191"] * 3)
-    ax.bar_label(bars, fmt="%.2f", padding=2, fontsize=8)
+    for bar, value in zip(bars, vals):
+        inside = value >= 30
+        ax.text(value - 2 if inside else value + 2, bar.get_y() + bar.get_height()/2,
+                f"{value:.2f}", va="center", ha="right" if inside else "left",
+                fontsize=8, color="white" if inside else "black")
     ax.axvline(ref, ls="--", color="#333333", lw=0.9)
     ax.set(xlim=(0, 117), title=row["dataset"], xticks=[0, 25, 50, 75, 100])
 axes[0].invert_yaxis()
