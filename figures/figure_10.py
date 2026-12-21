@@ -98,7 +98,7 @@ def accuracy(a):
 def detection(a):
     style(a)
     a.add_patch(plt.Rectangle((-0.6, 95), 3.0, 6.0, fc=GOOD, ec='none', alpha=0.8, zorder=0))
-    a.annotate('ideal corner:\nevery change found,\nno false alarm', xy=(2.3, 95.4), xytext=(3.0, 91.6),
+    a.annotate('higher detection,\nfewer alarms', xy=(2.3, 95.4), xytext=(3.0, 91.6),
                fontsize=7.8, color='#13795a', ha='left', va='center',
                arrowprops=dict(arrowstyle='-|>', color='#13795a', lw=0.6, mutation_scale=5, shrinkA=1, shrinkB=0))
     lab = {'PH': (-0.3, 1.6, 'right'), 'KS': (0.5, 0.0, 'left'), 'ADWIN': (0.5, 0.0, 'left'),
@@ -131,7 +131,7 @@ def epsilon(at, ab):
     at.set_ylim(84, 102); at.set_yticks([85, 90, 95, 100])
     at.set_ylabel('detected (%)', fontsize=S, labelpad=2)
     at.tick_params(labelbottom=False)
-    at.text(0.52, 86.0, 'default $\\epsilon=\\frac{1}{2}$', fontsize=8.0, color=CCC, ha='left', va='center')
+    at.text(0.52, 86.0, 'default 0.5', fontsize=8.0, color=CCC, ha='left', va='center')
     ab.axhspan(-3.8, 0, color=HURT, alpha=0.35, lw=0, zorder=0)
     ab.axhline(0, color=INK2, lw=0.6, zorder=1)
     ab.plot(EPS, DA, color=ZC, lw=1.2, marker='o', ms=4.0, mec='white', mew=0.5, zorder=3)
@@ -156,7 +156,7 @@ def main():
                     label='hollow: interval includes 0'))
     fig.legend(handles=h, loc='upper center', ncol=4, frameon=False, fontsize=8.2, handlelength=2.0,
                columnspacing=1.6, bbox_to_anchor=(0.56, 1.0))
-    fig.text(0.56, 0.885, 'All detectors run in the same bank; classical ones tuned, '
+    fig.text(0.56, 0.885, 'Same bank, tuned classical detectors, '
              'CC at nominal $A=10^4$.  (b), (c): base encoder', fontsize=8.2,
              color=INK, ha='center', va='center')
     os.makedirs(OUT_DIR, exist_ok=True)
