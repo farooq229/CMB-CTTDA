@@ -1,6 +1,6 @@
 # Reported results
 
-[Download the final balanced accuracy table](accuracy.csv). These are aggregate values transcribed from the manuscript, in percent. The columns pair each mean with its sample standard deviation across three seed means. Each seed averages six orders. The CSV contains rounded values, so paired differences computed before rounding can differ by 0.01 percentage points.
+[Download the final balanced accuracy table](accuracy.csv). These are FreqFault-base aggregate values transcribed from the manuscript, in percent. The columns pair each mean with its sample standard deviation across three seed means. Each seed averages six orders. The CSV contains rounded values, so paired differences computed before rounding can differ by 0.01 percentage points.
 
 ## FreqFault-base at k = 10
 
@@ -10,18 +10,20 @@
 | MCC5 | 96.12 | 93.70 | 94.38 | 93.28 | 93.89 |
 | MCC5-order | 97.13 | 94.57 | 95.80 | 94.27 | 95.50 |
 
-The main bank comparison uses MZ for active modes. The paired detector comparison evaluates both MZ and CC. At k = 10, switching from MZ to CC in drift mode increased mean final balanced accuracy by 0.54, 0.61 and 1.23 percentage points, respectively. MCC5 and MCC5-order use the same recordings.
+Here k denotes the number of labelled windows per class at commissioning. The main bank comparison uses MZ for active modes. The paired detector comparison evaluates both MZ and CC. At k = 10, switching from MZ to CC in drift mode increased mean final balanced accuracy by 0.54, 0.61 and 1.23 percentage points, respectively. MCC5 and MCC5-order use the same recordings.
 
 ## Unseen faults and condition changes
+
+These FreqFault-base results use the paired open-set evaluation. Recall measures recognition of the withheld fault. WAR and FAR are reported separately from the condition-change alarms below.
 
 | Detector | Recall (%) | WAR (%) | FAR (%) |
 |---|---:|---:|---:|
 | MZ | 87.5 | 10.8 | 4.5 |
 | CC | 93.1 | 7.8 | 4.4 |
 
-Across 27 dataset × k × seed clusters, paired CC minus MZ differences in percentage points were +5.6 [3.1, 8.3] for recall, −3.0 [−4.9, −1.1] for WAR and −0.1 [−0.3, 0.0] for FAR (95% bootstrap intervals). The FAR interval includes zero. The separate ablation run has its own baseline.
+Across 27 dataset × k × seed clusters, paired CC minus MZ differences in percentage points were +5.6 [3.1, 8.3] for recall, −3.0 [−4.9, −1.1] for WAR and −0.1 [−0.3, 0.0] for FAR (95% bootstrap intervals). The FAR interval includes zero.
 
-CC detected 99% of operating changes. The MZ arm did not log alarm times. Its detection rate and delay cannot be inferred from unseen-fault recall.
+In the FreqFault-base detector study, CC detected 99% of the evaluated operating changes. The MZ arm did not log alarm times. Its detection rate and delay cannot be inferred from unseen-fault recall.
 
 ## Interpreting operational measurements
 
