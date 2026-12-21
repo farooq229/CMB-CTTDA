@@ -1,5 +1,5 @@
 #!/bin/bash
-# Held-out test of the paper as one SLURM array: 3 datasets x 3 values of k = 9 tasks, each with seeds 40-42.
+# MZ feature-cache evaluation as one SLURM array: 3 datasets x 3 values of k = 9 tasks, each with seeds 40-42.
 # Adapt the partition/account lines and the two paths to your cluster, then:  sbatch slurm/heldout_test.sbatch
 #SBATCH --job-name=cmb-test
 #SBATCH --array=0-8
@@ -7,6 +7,7 @@
 #SBATCH --mem=12G
 #SBATCH --time=24:00:00
 #SBATCH --output=logs/cmb-test-%A-%a.out
+set -euo pipefail
 REPO=$PWD                 # root of this repository
 FEATS=$PWD/feats          # pu.npz, mcc5.npz, mcc5order.npz from scripts/extract_features.py
 DS=(pu mcc5 mcc5order); KS=(5 10 20)
