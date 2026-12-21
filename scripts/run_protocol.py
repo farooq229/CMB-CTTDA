@@ -1,9 +1,6 @@
-"""Run the evaluation protocol of the paper on a feature cache and print the mean metrics per method.
+"""Run the archived MZ feature-cache evaluation. Use --help for arguments.
 
-  python scripts/run_protocol.py --features feats/pu.npz --dataset pu --shots 10 --seeds 40 41 42 --out results/pu_k10.json
-
-The held-out test of the paper is: --split test, --seeds 40 41 42, --shots 5 / 10 / 20, --arms paper, for the
-datasets pu, mcc5 and mcc5order (3 x 3 x 3 = 27 runs of this script, 6 condition orders each).
+The default test uses three seeds with six orders per seed. Neither arm set runs CC.
 """
 import os, sys, json, argparse
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
