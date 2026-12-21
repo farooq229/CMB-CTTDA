@@ -6,13 +6,17 @@ Muhammad Farooq Siddique, Muhammad Umar, Bojian Chen, Xinmin Zhang and Emadeldee
 
 CMB-CC keeps the vibration encoder frozen. Each operating condition has its own class prototypes, while the bank shares a covariance estimate across conditions. A likelihood router combines module predictions. When a new module is needed, active querying requests up to **2C labels in total**, where C is the number of health classes. Several queries can return the same class.
 
+## Code availability
+
+The original CMB-CC source code is maintained privately. Researchers may request access by contacting [Muhammad Farooq Siddique](mailto:Muhammad.siddique@ku.ac.ae) with a brief description of the intended use. Access is subject to review and approval by the authors.
+
 ## What can be run
 
 | Component | Coverage |
 |---|---|
 | Synthetic demo and tests | Run locally without datasets or checkpoints |
 | Condition bank and median-based detector (MZ) | Python interface, feature-cache evaluation and SLURM example |
-| Conformal CUSUM detector (CC) | Reported summaries and illustrations only. The final CC driver and per-run records are missing from this snapshot. |
+| Conformal CUSUM detector (CC) | Reported summaries and illustrations only. The final evaluation driver and per-run records are not included in this snapshot. |
 | Figures | Ten plotting scripts, including a simplified comparison plot for Figure 7 |
 | Real vibration data and frozen weights | Obtain separately under the providers’ terms |
 
@@ -42,4 +46,4 @@ The demo simulates expert answers using synthetic labels. Its printed accuracies
 
 ## Citation and reuse
 
-Use [CITATION.cff](CITATION.cff) for the manuscript title and author order. No publication DOI has been assigned in this record. No open-source license is included. Contact the rights holders for permission to reuse the code. External datasets, checkpoints and dependencies retain their own terms.
+Use [CITATION.cff](CITATION.cff) for the manuscript title and author order. All rights reserved for the original code. Redistribution requires permission from the rights holders. External datasets, checkpoints and dependencies retain their own terms.
