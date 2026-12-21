@@ -11,7 +11,7 @@ load. CMB keeps the foundation model **frozen** and adapts on top of its feature
 2. **Pooled covariance** – one shrunk covariance shared by all modules.
 3. **Likelihood router** – weighs the modules for every window; a returning condition needs no labels.
 4. **Drift detector** – a median statistic that notices an unknown condition.
-5. **Active condition naming** – two expert labels per class build the module of a new condition.
+5. **Active condition naming** – for each new condition, the model selects representative windows for expert labelling, with a total budget of up to 2C queries, where C is the number of health classes.
 6. **Open-set path** – windows outside every module's radius are collected and an unseen fault is learned.
 
 Three modes: `few-shot` (CMB-FS), `operator` (CMB-AL-Op) and `autonomous` (CMB-AL-Drift).
@@ -56,7 +56,7 @@ reference methods and is about twice as fast.
 
 ## Results (held-out test, UniFreq-base, final accuracy in %, k = 5 / 10 / 20)
 
-| Dataset | CMB-FS | CMB-AL-Op (2 labels per class) | CMB-AL-Drift |
+| Dataset | CMB-FS | CMB-AL-Op (up to 2C queries per new condition) | CMB-AL-Drift |
 |---|---|---|---|
 | PU (14 classes, 4 conditions) | 98.98 / 99.35 / 99.64 | 97.24 / 97.53 / 98.10 | 94.21 / 96.52 / 96.18 |
 | MCC5 motor (23 classes, 22 conditions) | 95.66 / 96.12 / 96.26 | 93.29 / 93.70 / 94.04 | 93.12 / 93.76 / 93.28 |
