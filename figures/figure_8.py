@@ -1,7 +1,6 @@
 """Figure 8 - label efficiency (k = 5) of CMB-AL-Op-PC against TypiClust (standalone).
 
-x: expert labels per run, y: final balanced accuracy A_last; q = expert queries per class per new
-condition (q = 0 is source only). The diamond is the supervised per-condition model (Ref-LDA).
+x: expert labels per run, y: final balanced accuracy A_last; qC = query budget per new condition (q = 0 is source only). The diamond is the supervised per-condition model (Ref-LDA).
 q = 2, the knee used in the paper, is ringed, and the label saving against Ref-LDA is marked.
 Values: original label-efficiency runs.
 
@@ -107,7 +106,7 @@ def main():
     fig.legend(handles=h, loc='upper center', ncol=3, frameon=False, fontsize=S, handlelength=2.6,
                columnspacing=2.0, bbox_to_anchor=(0.53, 1.0))
     fig.text(0.53, 0.885, '$k$ = 5 labelled windows per class at commissioning;  '
-             '$q$ = expert queries per class per new condition ($q$ = 0: source only)',
+             '$q$ = budget factor ($qC$ queries in total per new condition)',
              fontsize=8.2, color=INK, ha='center', va='center')
     os.makedirs(OUT_DIR, exist_ok=True)
     out = os.path.join(OUT_DIR, 'figure_8.pdf')
