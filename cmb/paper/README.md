@@ -1,8 +1,8 @@
-# Experiment code used for the paper (unchanged)
+# Archived condition-bank experiments
 
-These files are the code that produced the reported results. They are kept byte-identical
-(`sha256sum -c SHA256SUMS`) and are therefore written in the compact style of the experiment rounds,
-with each round building on the previous one:
+This directory contains the MZ bank, baselines and supporting experiments. The final conformal CUSUM driver is separate and is not included here. See the [method map](../../docs/METHOD.md) and [reported results](../../docs/RESULTS.md) for scope.
+
+Run `sha256sum -c SHA256SUMS` in this directory to verify the archived Python files.
 
 | File | Content |
 |---|---|
@@ -15,11 +15,9 @@ with each round building on the previous one:
 | `cttda7.py` | Fault-candidate pool, back-off rule |
 | `cttda8.py` | Pooled covariance (PC) and the component switches (AC, BR, SSEM); protocol loop |
 | `cttda11.py` | Held-out test driver (seeds 40-42, query windows 85-99) and the label-refinement ablation |
-| `cttda12.py` | Post-hoc refinement study (preregistered after the held-out results) and the RanPAC-style global-classifier baseline reported in the paper (`GlobalRidge`, arm `ranpac`) |
+| `cttda12.py` | Exploratory refinement study and RanPAC-style global-classifier baseline reported in the paper (`GlobalRidge`, arm `ranpac`) |
 | `curve.py` | Label-efficiency curve |
 | `tta_bench.py`, `tta_bench2.py` | Label-free CTTA baselines through FMCTTA, tuned learning rates, budget-matched active fine-tuning |
 | `var_features.py` | Feature extraction for the encoder-size round |
 
-The command-line entry points of these files refuse to run outside a SLURM job (a rule of the
-cluster they were written for). Use the wrappers in `cmb/` and `scripts/`, which call the same
-functions directly.
+Some cluster entry points require SLURM. For local use, follow the [evaluation guide](../../docs/REPRODUCE.md).
