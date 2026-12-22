@@ -21,7 +21,7 @@ These FreqFault-base results use the paired open-set evaluation. Recall measures
 | MZ | 87.5 | 10.8 | 4.5 |
 | CC | 93.1 | 7.8 | 4.4 |
 
-Across 27 dataset × k × seed clusters, paired CC minus MZ differences in percentage points were +5.6 [3.1, 8.3] for recall, −3.0 [−4.9, −1.1] for WAR and −0.1 [−0.3, 0.0] for FAR (95% bootstrap intervals). The FAR interval includes zero.
+Across 27 dataset × k × seed clusters, paired CC minus MZ differences in percentage points were +5.6 [3.2, 8.2] for recall, −3.0 [−4.9, −1.1] for WAR and −0.1 [−0.3, 0.0] for FAR (95% bootstrap intervals). The FAR interval includes zero.
 
 In the FreqFault-base detector study, CC detected 99% of the evaluated operating changes. The MZ arm did not log alarm times. Its detection rate and delay cannot be inferred from unseen-fault recall.
 
